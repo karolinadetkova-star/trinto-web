@@ -31,7 +31,7 @@ export default function Layers() {
   const plates = [4, 3, 2, 1, 0]; // draw bottom plate first
 
   return (
-    <section className="section" aria-labelledby="layers-title">
+    <section id="architecture" className="section" aria-labelledby="layers-title">
       <div className="wrap pad layers-grid">
         <div className="stack" style={{ gap: 28 }}>
           <Kicker>{layers.kicker}</Kicker>

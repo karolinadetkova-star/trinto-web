@@ -6,17 +6,23 @@ export const brand = {
   email: '[YOUR EMAIL]',
 };
 
+// Header links, one per section, in page order. The language switch sits apart from them.
 export const nav = [
-  { label: 'Tokenization', href: '#tokenization' },
-  { label: 'Infrastructure', href: '#infrastructure' },
-  { label: 'How we work', href: '#method' },
-  { label: 'Español', href: '#es' },
+  { label: 'How it works', href: '#how' },
+  { label: 'Services', href: '#services' },
+  { label: 'Architecture', href: '#architecture' },
+  { label: 'Market', href: '#market' },
+  { label: 'Method', href: '#method' },
+  { label: 'Check your asset', href: '#assess' },
+  { label: 'Commitments', href: '#commitments' },
+  { label: 'FAQ', href: '#faq' },
 ];
+export const lang = { label: 'Español', href: '#es' };
 
 export const hero = {
   kicker: 'Tokenization · Blockchain infrastructure',
-  titleA: 'From asset to token.',
-  titleB: 'And the infrastructure that holds it up.',
+  titleA: 'From asset to token,',
+  titleB: 'and the infrastructure that holds it up',
   lead: 'We structure and build the issuance of tokenized assets under EU rules, and build the networks, nodes and custody they run on. One accountable team, with scope, timeline and price in writing.',
   primary: 'Book a feasibility call',
   secondary: 'Check your asset in 5 minutes',
@@ -31,7 +37,7 @@ export const terms = [
 export const mosaic = {
   kicker: 'From asset to token',
   titleA: 'Three moves,',
-  titleB: 'one accountable team.',
+  titleB: 'one accountable team',
   lead: 'An asset goes into a legal vehicle, is divided into units with named holders, and lives on a network that someone runs every day. Pick a step below.',
   worksFor: 'Works for',
   weDo: 'We do:',
@@ -82,8 +88,8 @@ export type IconName =
 
 export const lines = {
   kicker: 'Our ecosystem',
-  titleA: 'Two lines of work.',
-  titleB: 'One accountable team.',
+  titleA: 'Two lines of work,',
+  titleB: 'one accountable team',
   lead: 'The people who design the issuance are the ones who answer for the network, the keys and the contracts the day after.',
   items: [
     {
@@ -115,8 +121,8 @@ export const lines = {
 
 export const layers = {
   kicker: 'Architecture',
-  titleA: 'Five layers.',
-  titleB: 'None left without an owner.',
+  titleA: 'Five layers,',
+  titleB: 'none left without an owner',
   lead: 'A tokenized issuance fails at the layer nobody looked at. We design all five together and write down who answers for each.',
   items: [
     { n: '05', title: 'Asset and legal vehicle', text: 'Issuing vehicle, documentation and registrar', group: 'tokenization' },
@@ -130,7 +136,7 @@ export const layers = {
 export const facts = {
   kicker: 'Market',
   titleA: 'What is true today,',
-  titleB: 'with a date and a source.',
+  titleB: 'with a date and a source',
   lead: 'The industry quotes forecasts in the trillions. We prefer the figures that already exist, and saying where they come from.',
   // Check these figures before publishing.
   items: [
@@ -144,7 +150,7 @@ export const facts = {
 export const method = {
   kicker: 'Method',
   titleA: 'Four phases,',
-  titleB: 'each with a deliverable.',
+  titleB: 'each with a deliverable',
   lead: 'You can stop at the end of any phase and keep everything delivered. We take no percentage of the capital raised.',
   more: 'See the full method',
   phases: [
@@ -158,7 +164,7 @@ export const method = {
 export const assess = {
   kicker: 'Check your asset',
   titleA: 'Find out whether your asset is ready',
-  titleB: 'for an issuance.',
+  titleB: 'for an issuance',
   lead: 'A quick read on whether an issuance makes sense now, and what is missing if it does not.',
   privacy: 'Calculated on this page. Nothing is sent.',
   // What a visitor gets from the check; shown under the lead, level with the bottom of the quiz card.
@@ -178,9 +184,9 @@ export const assess = {
     { q: 'When do you want to issue?', o: [['In 3 to 9 months', 2], ['In under 3 months', 1], ['No date', 1]], tip: 'Adjust the calendar: a regulated issuance usually takes several months.' },
   ] as { q: string; o: [string, number][]; tip: string }[],
   results: [
-    { min: 11, title: 'You have the basis for a feasibility call.', text: 'The essentials are in place. The next step is to check the legal route and put a timeline and a cost on it.' },
-    { min: 6, title: 'There is a basis, but pieces are missing.', text: 'You can start with feasibility, knowing that part of the work will be closing the points below.' },
-    { min: 0, title: 'It is still early to issue.', text: 'It is worth resolving the points below first. If you like, we can go through them with you.' },
+    { min: 11, title: 'You have the basis for a feasibility call', text: 'The essentials are in place. The next step is to check the legal route and put a timeline and a cost on it.' },
+    { min: 6, title: 'There is a basis, but pieces are missing', text: 'You can start with feasibility, knowing that part of the work will be closing the points below.' },
+    { min: 0, title: 'It is still early to issue', text: 'It is worth resolving the points below first. If you like, we can go through them with you.' },
   ],
   disclaimer: 'Indicative result. This is not legal or investment advice.',
 };
@@ -219,7 +225,7 @@ export const faq = {
 export const finalCta = {
   kicker: 'Let’s build together',
   titleA: 'Half an hour to find out',
-  titleB: 'whether your issuance is viable.',
+  titleB: 'whether your issuance is viable',
   lead: 'You leave the call with a first view of the regulatory route, to check with your lawyers, an indicative timeline and a cost range. No commitment.',
   primary: 'Book a feasibility call',
   secondary: 'Request an infrastructure proposal',

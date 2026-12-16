@@ -4,7 +4,7 @@ import { principles } from '@/lib/content';
 /** Commitments: three cards for what we put in writing, then a slim strip for what we do not do. */
 export default function Principles() {
   return (
-    <section className="section alt" aria-labelledby="principles-title">
+    <section id="commitments" className="section alt" aria-labelledby="principles-title">
       <div className="wrap pad stack" style={{ gap: 56 }}>
         <div className="stack" style={{ gap: 28 }}>
           <Kicker>{principles.kicker}</Kicker>

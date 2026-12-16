@@ -107,7 +107,7 @@ function Deck({ line }: { line: Line }) {
 
 export default function Lines() {
   return (
-    <section className="section alt" aria-labelledby="lines-title">
+    <section id="services" className="section alt" aria-labelledby="lines-title">
       <div className="wrap stack" style={{ paddingTop: 112, paddingBottom: 72, gap: 56 }}>
         <div className="split">
           <div className="stack" style={{ gap: 28 }}>

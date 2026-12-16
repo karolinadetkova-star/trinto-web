@@ -3,7 +3,7 @@ import { faq } from '@/lib/content';
 
 export default function Faq() {
   return (
-    <section className="section" aria-labelledby="faq-title">
+    <section id="faq" className="section" aria-labelledby="faq-title">
       <div className="wrap pad faq-wrap">
         <div className="faq-head stack" style={{ gap: 28 }}>
           <Kicker>{faq.kicker}</Kicker>
