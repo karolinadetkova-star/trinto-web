@@ -1,0 +1,26 @@
+import { Kicker } from './ui';
+import { faq } from '@/lib/content';
+
+export default function Faq() {
+  return (
+    <section className="section" aria-labelledby="faq-title">
+      <div className="wrap pad faq-wrap">
+        <div className="faq-head stack" style={{ gap: 28 }}>
+          <Kicker>{faq.kicker}</Kicker>
+          <h2 id="faq-title" className="h2" style={{ fontSize: 'clamp(36px, 4vw, 50px)' }}>{faq.titleA} <em>{faq.titleB}</em></h2>
+        </div>
+        <div className="faq-list">
+          {faq.items.map((it, i) => (
+            <details key={it.q} open={i === 0}>
+              <summary>
+                <span>{it.q}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </summary>
+              <p>{it.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

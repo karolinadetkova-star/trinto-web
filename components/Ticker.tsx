@@ -1,0 +1,29 @@
+import { terms } from '@/lib/content';
+
+function Diamond() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <rect x="1" y="1" width="8" height="8" rx="1.5" fill="none" stroke="var(--gold)" strokeWidth="1.2" transform="rotate(45 5 5)" />
+    </svg>
+  );
+}
+
+export default function Ticker() {
+  const run = terms.map((t) => (
+    <span className="ticker-item" key={t}>{t}<Diamond /></span>
+  ));
+  return (
+    <section className="ticker" aria-label="Standards and technology we work with">
+      <div className="ticker-in">
+        <p className="tag ticker-label">Built around</p>
+        <div className="ticker-mask">
+          {/* the run is drawn twice so the loop is seamless; the copy is hidden from screen readers */}
+          <div className="ticker-run">
+            <span>{run}</span>
+            <span aria-hidden="true">{run}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
