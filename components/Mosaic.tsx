@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Kicker } from './ui';
-import { mosaic } from '@/lib/content';
+import { t } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import { mountStage, type StageHandle } from '@/lib/stage-engine';
 
 const CYCLE = 4600;
 
 /** "From asset to token": a WebGL stage that shows the asset, the tokens and the network, with plain-language labels on top. */
-export default function Mosaic() {
+export default function Mosaic({ locale }: { locale: Locale }) {
+  const mosaic = t(locale).mosaic;
+  const c = t(locale);
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stage = useRef<StageHandle | null>(null);
@@ -148,7 +151,7 @@ export default function Mosaic() {
       </div>
 
       <div className="wrap">
-        <div className="steps" role="group" aria-label="The three steps" style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
+        <div className="steps" role="group" aria-label={c.ui.stepsLabel} style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
           {mosaic.steps.map((s, i) => (
             <button
               key={`${s.name}-${i === step ? cycle : 0}`}

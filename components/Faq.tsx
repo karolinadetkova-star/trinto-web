@@ -1,7 +1,9 @@
 import { Kicker } from './ui';
-import { faq } from '@/lib/content';
+import { t } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 
-export default function Faq() {
+export default function Faq({ locale }: { locale: Locale }) {
+  const faq = t(locale).faq;
   return (
     <section id="faq" className="section" aria-labelledby="faq-title">
       <div className="wrap pad faq-wrap">

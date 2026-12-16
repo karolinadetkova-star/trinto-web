@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconName } from '@/lib/content';
+import type { IconName } from '@/lib/icons';
 
 export function Kicker({ children }: { children: ReactNode }) {
   return (

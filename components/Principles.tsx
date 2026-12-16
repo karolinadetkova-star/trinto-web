@@ -1,8 +1,10 @@
 import { Kicker } from './ui';
-import { principles } from '@/lib/content';
+import { t } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 
 /** Commitments: three cards for what we put in writing, then a slim strip for what we do not do. */
-export default function Principles() {
+export default function Principles({ locale }: { locale: Locale }) {
+  const principles = t(locale).principles;
   return (
     <section id="commitments" className="section alt" aria-labelledby="principles-title">
       <div className="wrap pad stack" style={{ gap: 56 }}>

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Kicker } from './ui';
-import { layers } from '@/lib/content';
+import { t } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import { pts } from '@/lib/iso';
 
 const CX = 210, CY = 270, S = 118, THICK = 14;
@@ -13,7 +14,9 @@ const lerp = (a: [number, number], b: [number, number], f: number): [number, num
 const GRID = [1 / 3, 2 / 3].flatMap((f) => [[lerp(T[0], T[1], f), lerp(T[3], T[2], f)], [lerp(T[0], T[3], f), lerp(T[1], T[2], f)]]);
 
 /** Five glass plates; they spread apart when the section comes into view, and lift on hover. */
-export default function Layers() {
+export default function Layers({ locale }: { locale: Locale }) {
+  const layers = t(locale).layers;
+  const c = t(locale);
   const [open, setOpen] = useState(false);
   const [hl, setHl] = useState(-1);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -38,8 +41,8 @@ export default function Layers() {
           <h2 id="layers-title" className="h2">{layers.titleA} <em>{layers.titleB}</em></h2>
           <p className="lead">{layers.lead}</p>
           <div className="legend">
-            <span><i style={{ background: 'rgba(201,171,111,0.45)', border: '1px solid var(--gold)' }} />Tokenization</span>
-            <span><i style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.45)' }} />Infrastructure</span>
+            <span><i style={{ background: 'rgba(201,171,111,0.45)', border: '1px solid var(--gold)' }} />{c.ui.groupA}</span>
+            <span><i style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.45)' }} />{c.ui.groupB}</span>
           </div>
           <ol className="layer-list">
             {layers.items.map((it, k) => (
@@ -57,7 +60,7 @@ export default function Layers() {
           </ol>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <svg ref={svgRef} viewBox="0 0 420 540" style={{ width: '100%', maxWidth: 420, height: 'auto', overflow: 'visible' }} role="img" aria-label="Five glass layers: three for tokenization, two for infrastructure">
+          <svg ref={svgRef} viewBox="0 0 420 540" style={{ width: '100%', maxWidth: 420, height: 'auto', overflow: 'visible' }} role="img" aria-label={c.ui.layersLabel}>
             <defs>
               <radialGradient id="sglow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#c9ab6f" stopOpacity="0.22" /><stop offset="1" stopColor="#c9ab6f" stopOpacity="0" /></radialGradient>
               <linearGradient id="splate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.14" /><stop offset="1" stopColor="#fff" stopOpacity="0.02" /></linearGradient>

@@ -2,13 +2,16 @@
 
 import { useState } from 'react';
 import { Arrow, Check, Kicker } from './ui';
-import { method } from '@/lib/content';
+import { t } from '@/lib/content';
+import { pageUrl, type Locale } from '@/lib/i18n';
 
-export default function Method() {
+export default function Method({ locale }: { locale: Locale }) {
+  const method = t(locale).method;
+  const c = t(locale);
   const [ph, setPh] = useState(0);
   const cur = method.phases[ph];
   return (
-    <section id="method" className="section" aria-labelledby="method-title" style={{ scrollMarginTop: 'var(--header)' }}>
+    <section id="method" className="section" aria-labelledby="method-title">
       <div className="wrap pad stack" style={{ gap: 56 }}>
         <div className="split">
           <div className="stack" style={{ gap: 28 }}>
@@ -19,7 +22,7 @@ export default function Method() {
         </div>
 
         <div>
-          <div role="tablist" aria-label="Phases" className="tabs">
+          <div role="tablist" aria-label={c.ui.phasesLabel} className="tabs">
             {method.phases.map((p, i) => (
               <button
                 key={p.name}
@@ -40,18 +43,18 @@ export default function Method() {
           <div className="track-line" aria-hidden="true"><span style={{ width: `${((ph + 1) / 4) * 100}%` }} /></div>
           <div id="phase-panel" role="tabpanel" aria-labelledby={`tab-${ph}`} className="panel">
             <div className="stack" style={{ gap: 18 }}>
-              <p className="tag" style={{ letterSpacing: '0.18em' }}>Phase 0{ph + 1} · {cur.duration}</p>
+              <p className="tag" style={{ letterSpacing: '0.18em' }}>{c.ui.phase} 0{ph + 1} · {cur.duration}</p>
               <p className="panel-text">{cur.text}</p>
             </div>
             <div className="card stack" style={{ gap: 20, padding: '32px 36px' }}>
-              <p className="tag" style={{ color: 'var(--muted)' }}>What you get</p>
+              <p className="tag" style={{ color: 'var(--muted)' }}>{c.ui.whatYouGet}</p>
               <ul className="ticks">
                 {cur.items.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
               </ul>
             </div>
           </div>
         </div>
-        <div><a href="#method" className="btn btn-line">{method.more} <Arrow /></a></div>
+        <div><a href={pageUrl(locale, 'method')} className="btn btn-line">{method.more} <Arrow /></a></div>
       </div>
     </section>
   );
