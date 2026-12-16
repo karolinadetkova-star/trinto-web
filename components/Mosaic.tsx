@@ -94,8 +94,8 @@ export default function Mosaic() {
             <canvas ref={canvasRef} className="stage-canvas" aria-hidden="true" />
 
             <div className={layer(0)} aria-hidden="true">
-              <span className="chip strong" style={{ left: '22%', top: '9%' }}>{L.asset} {example.long}</span>
-              <span className="chip" style={{ left: '71%', top: '50%' }}>{L.vehicle}</span>
+              <span className="chip strong" style={{ left: '50%', top: '2.5%' }}>{L.asset} {example.long}</span>
+              <span className="chip" style={{ left: '50%', top: '97%' }}>{L.vehicle}</span>
             </div>
 
             <div className={layer(1)} aria-hidden="true">

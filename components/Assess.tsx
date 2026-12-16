@@ -39,14 +39,27 @@ export default function Assess() {
   return (
     <section id="assess" className="section" aria-labelledby="assess-title" style={{ scrollMarginTop: 'var(--header)' }}>
       <div className="wrap pad assess-grid">
-        <div className="stack" style={{ gap: 28 }}>
-          <Kicker>{assess.kicker}</Kicker>
-          <h2 id="assess-title" className="h2">{assess.titleA} <em>{assess.titleB}</em></h2>
-          <p className="lead" style={{ maxWidth: 460 }}>{assess.lead}</p>
-          <p className="micro" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-            {assess.privacy}
-          </p>
+        {/* Same height as the quiz card: heading at the top, what you get at the bottom. */}
+        <div className="assess-side">
+          <div className="stack" style={{ gap: 28 }}>
+            <Kicker>{assess.kicker}</Kicker>
+            <h2 id="assess-title" className="h2">{assess.titleA} <em>{assess.titleB}</em></h2>
+            <p className="lead" style={{ maxWidth: 460 }}>{assess.lead}</p>
+          </div>
+          <div className="stack" style={{ gap: 22 }}>
+            <ul className="assess-points">
+              {assess.points.map((p) => (
+                <li key={p.title}>
+                  <span className="assess-n" aria-hidden="true">{p.n}</span>
+                  <span><b>{p.title}</b><span>{p.text}</span></span>
+                </li>
+              ))}
+            </ul>
+            <p className="micro" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              {assess.privacy}
+            </p>
+          </div>
         </div>
 
         <div className="quiz">
