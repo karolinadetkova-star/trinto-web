@@ -68,7 +68,7 @@ export default function Mosaic() {
   const layer = (k: number) => `stage-layer${step === k ? ' on' : ''}`;
 
   return (
-    <section ref={sectionRef} className="section" aria-labelledby="mosaic-title">
+    <section ref={sectionRef} id="how" className="section" aria-labelledby="mosaic-title">
       <div className="wrap mosaic-grid">
         <div className="stack" style={{ gap: 28 }}>
           <Kicker>{mosaic.kicker}</Kicker>

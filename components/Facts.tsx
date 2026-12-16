@@ -61,7 +61,7 @@ export default function Facts() {
   }, []);
 
   return (
-    <section className={`section facts${gl ? ' facts-gl' : ''}`} aria-labelledby="facts-title">
+    <section id="market" className={`section facts${gl ? ' facts-gl' : ''}`} aria-labelledby="facts-title">
       <div className={`wave${gl ? ' gl' : ''}`} aria-hidden="true">
         <canvas ref={waveRef} className="wave-canvas" />
         {gl === false && (
