@@ -8,6 +8,10 @@ export default function Faq() {
         <div className="faq-head stack" style={{ gap: 28 }}>
           <Kicker>{faq.kicker}</Kicker>
           <h2 id="faq-title" className="h2" style={{ fontSize: 'clamp(36px, 4vw, 50px)' }}>{faq.titleA} <em>{faq.titleB}</em></h2>
+          <div className="faq-mark" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/trinto-mark.webp" width={400} height={461} alt="" loading="lazy" />
+          </div>
         </div>
         <div className="faq-list">
           {faq.items.map((it, i) => (

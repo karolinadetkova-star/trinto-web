@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="wrap stack" style={{ paddingTop: 80, paddingBottom: 40, gap: 56 }}>
         <div className="foot-grid">
           <div className="stack" style={{ gap: 20 }}>
-            <Logo />
+            <Logo tagline />
             <p style={{ fontSize: 18, fontWeight: 300, lineHeight: 1.45, maxWidth: '16em' }}>{footer.line}</p>
             <a href={`mailto:${brand.email}`} style={{ fontSize: 14 }}>{brand.email}</a>
           </div>
