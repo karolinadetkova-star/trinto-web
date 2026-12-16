@@ -159,8 +159,14 @@ export const assess = {
   kicker: 'Check your asset',
   titleA: 'Find out whether your asset is ready',
   titleB: 'for an issuance.',
-  lead: 'Eight questions, about five minutes. The result appears straight away and your answers never leave your browser.',
+  lead: 'A quick read on whether an issuance makes sense now, and what is missing if it does not.',
   privacy: 'Calculated on this page. Nothing is sent.',
+  // What a visitor gets from the check; shown under the lead, level with the bottom of the quiz card.
+  points: [
+    { n: '8', title: 'Questions', text: 'About five minutes, no sign-up.' },
+    { n: '1', title: 'Clear result', text: 'Where you stand, straight away.' },
+    { n: '→', title: 'What to fix first', text: 'The gaps your answers point to.' },
+  ],
   questions: [
     { q: 'What do you want to tokenize?', o: [['A property or a portfolio', 0], ['A fund', 0], ['Debt', 0], ['Shares or units', 0], ['Something else', 0]], tip: '' },
     { q: 'Is the asset already inside its own legal vehicle?', o: [['Yes', 2], ['We are setting it up', 1], ['No', 0]], tip: 'Set up or adapt the vehicle that will be the issuer.' },
