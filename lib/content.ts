@@ -188,7 +188,7 @@ export const assess = {
 export const principles = {
   kicker: 'Commitments',
   titleA: 'What we put',
-  titleB: 'in writing.',
+  titleB: 'in writing',
   items: [
     { title: 'Legal route before code', text: 'No smart contract is written until your lawyers and ours agree on what the token is: a security, a non-tradable company share or a crypto-asset.' },
     { title: 'Nothing ties you to us', text: 'Keys, contracts and repositories are yours from day one. If you change provider, you take everything with you, documented.' },
