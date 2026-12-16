@@ -205,7 +205,7 @@ export const principles = {
 export const faq = {
   kicker: 'Questions',
   titleA: 'What people ask',
-  titleB: 'before starting.',
+  titleB: 'before starting',
   items: [
     { q: 'How much does it cost to tokenize an asset?', a: 'It depends on the asset type, on whether the issuance is regulated, and on how much infrastructure you already have. The feasibility call ends with a written cost range per phase.' },
     { q: 'Do I need a licence to issue?', a: 'It depends on what the token is. Securities held on a distributed ledger follow MiFID II and, in Spain, Law 6/2023, and need an entity responsible for the register (ERIR). Crypto-assets that are not financial instruments follow MiCA. We settle this with you and your lawyers in the first phase.' },
