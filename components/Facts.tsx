@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Kicker } from './ui';
-import { facts } from '@/lib/content';
+import { t } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import { mountWave } from '@/lib/wave-engine';
 
 /** Dotted wave behind the figures, computed once. */
@@ -23,7 +24,9 @@ const DOTS = (() => {
   return out;
 })();
 
-export default function Facts() {
+export default function Facts({ locale }: { locale: Locale }) {
+  const facts = t(locale).facts;
+  const c = t(locale);
   const [vals, setVals] = useState(facts.items.map((f) => f.value));
   const gridRef = useRef<HTMLDivElement>(null);
   const waveRef = useRef<HTMLCanvasElement>(null);
@@ -85,9 +88,9 @@ export default function Facts() {
         <div ref={gridRef} className="fact-grid">
           {facts.items.map((f, i) => (
             <div key={f.source + i} className="fact">
-              <p className="fact-v">${vals[i].toFixed(f.decimals)}<small>{f.unit}</small></p>
+              <p className="fact-v">{f.prefix}{vals[i].toLocaleString(c.numberLocale, { minimumFractionDigits: f.decimals, maximumFractionDigits: f.decimals })}<small>{f.unit}</small></p>
               <p className="fact-l">{f.label}</p>
-              <p className="fact-s">Source: {f.source}</p>
+              <p className="fact-s">{c.ui.source}: <a href={f.href} target="_blank" rel="noopener noreferrer">{f.source}</a></p>
             </div>
           ))}
         </div>

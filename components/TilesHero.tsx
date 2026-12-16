@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 import styles from './TilesHero.module.css';
 import { Arrow } from './ui';
 import { mountTilesHero, type TilesHandle, type TilesFinish } from '@/lib/tiles-engine';
-import { hero } from '@/lib/content';
+import { t } from '@/lib/content';
+import { contactUrl, pageUrl, type Locale } from '@/lib/i18n';
 
 type Props = {
   /** Height of the sticky site header, so the stage pins just below it. */
@@ -21,7 +22,9 @@ type Props = {
  * scene goes from a flat grid to the final pose. Scrolling back reverses it.
  * Progress is written to a CSS variable (--p), so React never re-renders on scroll.
  */
-export default function TilesHero({ headerOffset = 88, posterSrc, finish = 'graphite' }: Props) {
+export default function TilesHero({ locale, headerOffset = 88, posterSrc, finish = 'graphite' }: Props & { locale: Locale }) {
+  const hero = t(locale).hero;
+  const c = t(locale);
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -103,15 +106,15 @@ export default function TilesHero({ headerOffset = 88, posterSrc, finish = 'grap
           <div className={styles.reveal}>
             <p className={styles.lead}>{hero.lead}</p>
             <div className={styles.actions}>
-              <a href="#contact" className="btn btn-fill">{hero.primary} <Arrow /></a>
-              <a href="#assess" className="link-u">{hero.secondary}</a>
+              <a href={contactUrl(locale, 'tokenization')} className="btn btn-fill">{hero.primary} <Arrow /></a>
+              <a href={pageUrl(locale, 'assess')} className="link-u">{hero.secondary}</a>
             </div>
             <p className="micro">{hero.micro}</p>
           </div>
         </div>
 
         <div className={styles.hint} aria-hidden="true">
-          <span>Scroll to build</span>
+          <span>{c.ui.scrollHint}</span>
           <span className={styles.rail}><span /></span>
         </div>
       </div>

@@ -1,12 +1,13 @@
 import { Arrow, Kicker } from './ui';
-import { finalCta } from '@/lib/content';
+import { t } from '@/lib/content';
+import { contactUrl, type Locale } from '@/lib/i18n';
 import { prismGrid, seeded } from '@/lib/iso';
 
 const rnd = seeded(5);
 const LIT = new Set(['1-1', '2-1', '3-1', '2-2', '2-3']);
 const PRISMS = prismGrid(5, 34, 180, 70, (i, j) => (LIT.has(`${i}-${j}`) ? [44, true] : [4 + rnd() * 18, false]));
 
-function SmallMosaic() {
+export function SmallMosaic() {
   return (
     <svg viewBox="0 0 360 300" style={{ width: '100%', maxWidth: 360, height: 'auto' }} aria-hidden="true">
       <defs>
@@ -29,9 +30,10 @@ function SmallMosaic() {
   );
 }
 
-export default function FinalCta() {
+export default function FinalCta({ locale }: { locale: Locale }) {
+  const finalCta = t(locale).finalCta;
   return (
-    <section id="contact" style={{ padding: '24px 0 96px', scrollMarginTop: 'var(--header)' }} aria-labelledby="cta-title">
+    <section id="contact" style={{ padding: '24px 0 96px' }} aria-labelledby="cta-title">
       <div className="wrap">
         <div className="cta">
           {/* a grid of cells that light up under the cursor and fade, leaving a trail */}
@@ -43,8 +45,8 @@ export default function FinalCta() {
             <h2 id="cta-title" className="h2" style={{ fontSize: 'clamp(34px, 3.8vw, 52px)' }}>{finalCta.titleA} <em>{finalCta.titleB}</em></h2>
             <p className="lead" style={{ fontSize: 16, maxWidth: 540 }}>{finalCta.lead}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px 24px' }}>
-              <a href="#contact" className="btn btn-fill">{finalCta.primary} <Arrow /></a>
-              <a href="#contact" className="btn btn-line">{finalCta.secondary} <Arrow /></a>
+              <a href={contactUrl(locale, 'tokenization')} className="btn btn-fill">{finalCta.primary} <Arrow /></a>
+              <a href={contactUrl(locale, 'infrastructure')} className="btn btn-line">{finalCta.secondary} <Arrow /></a>
             </div>
             <p className="micro">{finalCta.micro}</p>
           </div>
