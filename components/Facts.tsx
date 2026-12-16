@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Kicker } from './ui';
 import { facts } from '@/lib/content';
+import { mountWave } from '@/lib/wave-engine';
 
 /** Dotted wave behind the figures, computed once. */
 const DOTS = (() => {
@@ -25,6 +26,19 @@ const DOTS = (() => {
 export default function Facts() {
   const [vals, setVals] = useState(facts.items.map((f) => f.value));
   const gridRef = useRef<HTMLDivElement>(null);
+  const waveRef = useRef<HTMLCanvasElement>(null);
+  const [gl, setGl] = useState<boolean | null>(null); // null until we know; false keeps the SVG dots
+
+  // Sparkling particle wave (WebGL2). Without it, the dotted SVG below stays.
+  useEffect(() => {
+    const c = waveRef.current;
+    if (!c) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let h: ReturnType<typeof mountWave> = null;
+    try { h = mountWave(c, { reducedMotion: reduced }); } catch { h = null; }
+    setGl(!!h);
+    return () => h?.destroy();
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -47,8 +61,10 @@ export default function Facts() {
   }, []);
 
   return (
-    <section className="section facts" aria-labelledby="facts-title">
-      <div className="wave" aria-hidden="true">
+    <section className={`section facts${gl ? ' facts-gl' : ''}`} aria-labelledby="facts-title">
+      <div className={`wave${gl ? ' gl' : ''}`} aria-hidden="true">
+        <canvas ref={waveRef} className="wave-canvas" />
+        {gl === false && (
         <svg viewBox="0 0 900 420" preserveAspectRatio="xMaxYMid slice" style={{ width: '100%', height: '100%' }}>
           <g>
             {DOTS.map((d, i) => (
@@ -56,6 +72,7 @@ export default function Facts() {
             ))}
           </g>
         </svg>
+        )}
       </div>
       <div className="facts-shade" aria-hidden="true" />
       <div className="facts-fade" aria-hidden="true" />
