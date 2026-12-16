@@ -32,11 +32,47 @@ export const mosaic = {
   kicker: 'From asset to token',
   titleA: 'Three moves,',
   titleB: 'one accountable team.',
-  lead: 'An asset goes into a legal vehicle, is divided into units with named holders, and lives on a network that someone runs every day. Pick a step below, or move over the tiles.',
+  lead: 'An asset goes into a legal vehicle, is divided into units with named holders, and lives on a network that someone runs every day. Pick a step below.',
+  worksFor: 'Works for',
+  weDo: 'We do:',
   steps: [
-    { name: 'The asset', text: 'One asset, inside a legal vehicle.' },
-    { name: 'The units', text: 'Divided into units. Each one a token with a holder.' },
-    { name: 'The network', text: 'On a network of nodes that someone runs every day.' },
+    { name: 'The asset', text: 'One asset, inside a legal vehicle.', we: 'Feasibility, the vehicle and the regulatory route.' },
+    { name: 'The units', text: 'Divided into units. Each one a token with a holder.', we: 'Token design, investor onboarding and the register.' },
+    { name: 'The network', text: 'On a network of nodes that someone runs every day.', we: 'Nodes, validators, custody and 24x7 operations.' },
+  ],
+  // The 3D stage draws these four, in this order (lib/stage-engine.ts).
+  examples: [
+    { label: 'Real estate', long: 'a building', short: 'building' },
+    { label: 'A company', long: 'a company', short: 'company' },
+    { label: 'A fund', long: 'a fund', short: 'fund' },
+    { label: 'A loan', long: 'a loan', short: 'loan' },
+  ],
+  // Plain-language line under the stage; {example} becomes the chosen example.
+  captions: [
+    'Something of value, here {example}, is placed in a company set up only to hold it.',
+    'Its ownership is split into equal digital pieces called tokens. Every token has a named owner.',
+    'When a token changes hands, the transfer is written in a shared record that many computers keep identical.',
+  ],
+  labels: {
+    asset: 'A real asset:',
+    vehicle: 'Held by a company made just for it',
+    share: '1 token = 1 equal share of the',
+    record: 'Shared record',
+    copies: '4 computers, 4 identical copies',
+  },
+  // Illustrative names and amounts, not real clients.
+  holders: [
+    { initials: 'AM', name: 'Ana', amount: '120 tokens' },
+    { initials: 'PF', name: 'A pension fund', amount: '300 tokens' },
+    { initials: 'BL', name: 'Ben', amount: '40 tokens' },
+  ],
+  wallets: [
+    { initials: 'AM', label: "Ana's wallet" },
+    { initials: 'BL', label: "Ben's wallet" },
+  ],
+  ledger: [
+    { text: 'Ana → Ben · 40 tokens', when: 'Just now' },
+    { text: 'Pension fund → Ana · 120 tokens', when: 'Earlier' },
   ],
 };
 
