@@ -37,7 +37,7 @@ export const terms = [
 export const mosaic = {
   kicker: 'From asset to token',
   titleA: 'Three moves,',
-  titleB: 'one accountable team',
+  titleB: 'from the real world to the ledger',
   lead: 'An asset goes into a legal vehicle, is divided into units with named holders, and lives on a network that someone runs every day. Pick a step below.',
   worksFor: 'Works for',
   weDo: 'We do:',
