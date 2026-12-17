@@ -237,7 +237,26 @@ section[id] { scroll-margin-top: var(--header); }
 .h3 { font-size: 36px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; }
 
 /* Layers */
-.layers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px 72px; align-items: center; }
+.layers-grid { display: grid; grid-template-columns: 1fr; gap: 56px 72px; align-items: center; }
+@media (min-width: 1080px) { .layers-grid { grid-template-columns: 1fr 1fr; } }
+.layers-pin { display: flex; justify-content: center; }
+.layers-figure { position: relative; width: 100%; max-width: 420px; }
+.layers-svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Narrow screens: the stack pins and a gap carrying the text travels up it (Layers.tsx, SCROLLY). */
+@media (max-width: 1079px) and (prefers-reduced-motion: no-preference) {
+  .layers-grid { gap: 8px; }
+  .layer-list { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .layers-track { --pin-h: min(640px, calc(100svh - var(--header) - 24px)); height: calc(var(--pin-h) + 90svh); }
+  .layers-pin { position: sticky; top: calc(var(--header) + 12px); height: var(--pin-h); align-items: center; }
+  /* 420 x 586: the narrow-screen viewBox (M_H in Layers.tsx). */
+  .layers-figure { width: min(100%, calc(var(--pin-h) * 420 / 586)); max-width: none; }
+  .layers-svg.scrolly .plate { transition: transform 0.12s linear; }
+  .layers-svg.scrolly .plate-hi { transition: opacity 0.2s; }
+  .layer-cap { position: absolute; left: 50%; width: min(92%, 380px); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; pointer-events: none; }
+  .layer-cap .n { font-size: 12px; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+  .layer-cap strong { font-size: 18px; font-weight: 500; }
+  .layer-cap .d { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+}
 .legend { display: flex; flex-wrap: wrap; gap: 28px; font-size: 13px; color: var(--muted); }
 .legend span { display: flex; align-items: center; gap: 10px; }
 .legend i { width: 12px; height: 12px; border-radius: 3px; }
