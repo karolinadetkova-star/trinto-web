@@ -313,7 +313,13 @@ section[id] { scroll-margin-top: var(--header); }
 .tab[aria-selected='true'] .tab-name { color: var(--gold); }
 .track-line { position: relative; height: 1px; background: var(--line); }
 .track-line span { position: absolute; left: 0; top: -1px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(201, 171, 111, 0.2), var(--gold)); box-shadow: 0 0 16px rgba(201, 171, 111, 0.6); transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 32px 72px; padding-top: 48px; }
+.panel { display: grid; grid-template-columns: 1fr; gap: 32px 72px; padding-top: 48px; }
+@media (min-width: 1000px) {
+  .panel { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; row-gap: 20px; grid-template-areas: 'text card' 'more card'; }
+  .panel > :first-child { grid-area: text; }
+  .panel-card { grid-area: card; }
+  .panel-more { grid-area: more; align-self: end; }
+}
 .panel-text { font-size: 28px; font-weight: 300; line-height: 1.35; }
 .card { border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(201, 171, 111, 0.07), rgba(255, 255, 255, 0.01) 60%); }
 .ticks { display: flex; flex-direction: column; gap: 16px; }

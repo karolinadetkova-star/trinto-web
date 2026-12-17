@@ -46,15 +46,16 @@ export default function Method({ locale }: { locale: Locale }) {
               <p className="tag" style={{ letterSpacing: '0.18em' }}>{c.ui.phase} 0{ph + 1} · {cur.duration}</p>
               <p className="panel-text">{cur.text}</p>
             </div>
-            <div className="card stack" style={{ gap: 20, padding: '32px 36px' }}>
+            <div className="card stack panel-card" style={{ gap: 20, padding: '32px 36px' }}>
               <p className="tag" style={{ color: 'var(--muted)' }}>{c.ui.whatYouGet}</p>
               <ul className="ticks">
                 {cur.items.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
               </ul>
             </div>
+            {/* Beside the card its bottom edge lines up with the card's; stacked, it comes after the card. */}
+            <div className="panel-more"><a href={pageUrl(locale, 'method')} className="btn btn-line">{method.more} <Arrow /></a></div>
           </div>
         </div>
-        <div><a href={pageUrl(locale, 'method')} className="btn btn-line">{method.more} <Arrow /></a></div>
       </div>
     </section>
   );
