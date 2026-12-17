@@ -31,6 +31,7 @@ export default function Method({ locale }: { locale: Locale }) {
                 role="tab"
                 aria-selected={i === ph}
                 aria-controls="phase-panel"
+                aria-label={`0${i + 1} ${p.name}, ${p.duration}`}
                 className={`tab${i < ph ? ' past' : ''}`}
                 onClick={() => setPh(i)}
               >
@@ -43,7 +44,7 @@ export default function Method({ locale }: { locale: Locale }) {
           <div className="track-line" aria-hidden="true"><span style={{ width: `${((ph + 1) / 4) * 100}%` }} /></div>
           <div id="phase-panel" role="tabpanel" aria-labelledby={`tab-${ph}`} className="panel">
             <div className="stack" style={{ gap: 18 }}>
-              <p className="tag" style={{ letterSpacing: '0.18em' }}>{c.ui.phase} 0{ph + 1} · {cur.duration}</p>
+              <p className="tag" style={{ letterSpacing: '0.18em' }}>{c.ui.phase} 0{ph + 1}<span className="tag-phase"> · {cur.name}</span> · {cur.duration}</p>
               <p className="panel-text">{cur.text}</p>
             </div>
             <div className="card stack panel-card" style={{ gap: 20, padding: '32px 36px' }}>

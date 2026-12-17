@@ -122,7 +122,7 @@ export default function ServicePage({ locale, line, slug }: { locale: Locale; li
         <FaqList items={d.faq} />
       </Block>
 
-      <div style={{ paddingTop: 96 }}>
+      <div style={{ paddingTop: 'var(--blk)' }}>
         <CtaBand title={split(d.cta.title)} primary={primary} secondary={secondary} micro={d.cta.micro} />
       </div>
 
