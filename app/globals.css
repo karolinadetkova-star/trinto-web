@@ -13,6 +13,10 @@
   --gold-ink: #17130b;
   --font: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
   --header: 88px;
+  /* Space above and below a section's content: 88/80px on desktop, down to 64/56px on phones. */
+  --sec-t: clamp(64px, 7vw, 88px);
+  --sec-b: clamp(56px, 6vw, 80px);
+  --sec-b-sm: clamp(44px, 4.5vw, 64px);
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +39,7 @@ ul, ol { padding: 0; list-style: none; }
 .section { border-top: 1px solid var(--line-soft); }
 section[id] { scroll-margin-top: var(--header); }
 .alt { background: var(--bg-2); }
-.pad { padding-top: 120px; padding-bottom: 112px; }
+.pad { padding-top: var(--sec-t); padding-bottom: var(--sec-b); }
 .stack { display: flex; flex-direction: column; }
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 32px 64px; align-items: end; }
 
@@ -117,7 +121,7 @@ section[id] { scroll-margin-top: var(--header); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Mosaic chapter */
-.mosaic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 40px; align-items: center; padding-top: 112px; padding-bottom: 72px; }
+.mosaic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 40px; align-items: center; padding-top: var(--sec-t); padding-bottom: var(--sec-b-sm); }
 .mosaic-grid > .steps { grid-column: 1 / -1; margin-top: 24px; }
 @media (min-width: 1080px) { .mosaic-grid { grid-template-columns: 1fr 1fr; } }
 .mosaic-art { display: flex; flex-direction: column; align-items: center; gap: 34px; width: 100%; }
@@ -347,6 +351,14 @@ section[id] { scroll-margin-top: var(--header); }
 .tab.past .tab-dot i, .tab[aria-selected='true'] .tab-dot i { background: var(--gold); }
 .tab[aria-selected='true'] .tab-dot i { box-shadow: 0 0 14px rgba(201, 171, 111, 0.8); }
 .tab[aria-selected='true'] .tab-name { color: var(--gold); }
+/* Phones: the four phases on one line; the selected phase's duration shows in the panel below. */
+@media (max-width: 760px) {
+  .tabs { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 10px; }
+  .tab { gap: 10px; padding-bottom: 18px; }
+  .tab-dot { gap: 8px; }
+  .tab-name { font-size: clamp(12px, 3.4vw, 15px); }
+  .tab-dur { display: none; }
+}
 .track-line { position: relative; height: 1px; background: var(--line); }
 .track-line span { position: absolute; left: 0; top: -1px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(201, 171, 111, 0.2), var(--gold)); box-shadow: 0 0 16px rgba(201, 171, 111, 0.6); transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .panel { display: grid; grid-template-columns: 1fr; gap: 32px 72px; padding-top: 48px; }

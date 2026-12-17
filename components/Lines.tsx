@@ -122,7 +122,7 @@ export default function Lines({ locale }: { locale: Locale }) {
   const lines = t(locale).lines;
   return (
     <section id="services" className="section alt" aria-labelledby="lines-title">
-      <div className="wrap stack" style={{ paddingTop: 112, paddingBottom: 72, gap: 56 }}>
+      <div className="wrap stack" style={{ paddingTop: 'var(--sec-t)', paddingBottom: 'var(--sec-b-sm)', gap: 56 }}>
         <div className="split">
           <div className="stack" style={{ gap: 28 }}>
             <Kicker>{lines.kicker}</Kicker>
