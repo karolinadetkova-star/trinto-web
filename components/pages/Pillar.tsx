@@ -54,7 +54,7 @@ export default function PillarPage({ locale, line }: { locale: Locale; line: Lin
         <FaqList items={c.faq} />
       </Block>
 
-      <div style={{ paddingTop: 96 }}>
+      <div style={{ paddingTop: 'var(--blk)' }}>
         <CtaBand title={{ a: c.finalTitleA, b: c.finalTitleB }} primary={{ label: c.primary, href: contactUrl(locale, line) }} secondary={secondary} micro={c.micro} />
       </div>
     </Site>

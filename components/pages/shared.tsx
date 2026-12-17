@@ -87,7 +87,7 @@ export function CtaBand({ title, primary, secondary, micro, id = 'page-cta-title
   title: { a: string; b?: string }; primary: Action; secondary?: Action; micro?: string; id?: string;
 }) {
   return (
-    <section style={{ padding: '24px 0 96px' }} aria-labelledby={id}>
+    <section style={{ padding: '24px 0 var(--sec-b)' }} aria-labelledby={id}>
       <div className="wrap">
         <div className="cta">
           <div className="cells" aria-hidden="true">
