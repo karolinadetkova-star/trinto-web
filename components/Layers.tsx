@@ -39,7 +39,10 @@ export default function Layers({ locale }: { locale: Locale }) {
   // Index (into items, 0 = top plate) of the layer the gap sits above; fractional while moving.
   // null: the side-by-side layout, without the scroll-driven gap.
   const [at, setAt] = useState<number | null>(null);
+  // Side-by-side layout: plate offsets, in SVG units, that put each plate level with its row.
+  const [rowY, setRowY] = useState<number[] | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
 
@@ -80,7 +83,32 @@ export default function Layers({ locale }: { locale: Locale }) {
     };
   }, [count]);
 
+  // Line each plate up with the middle of its row (title and description) in the list beside it.
+  const sideBySide = at === null;
+  useEffect(() => {
+    if (!sideBySide) return;
+    const svg = svgRef.current, list = listRef.current;
+    if (!svg || !list) return;
+    const measure = () => {
+      const box = svg.getBoundingClientRect();
+      const scale = box.width / 420;
+      const rows = [...list.children] as HTMLElement[];
+      // Only when the list sits beside the plates; stacked, the plates keep their own spacing.
+      const beside = rows.length === count && scale > 0 && list.getBoundingClientRect().right <= box.left;
+      setRowY(beside ? rows.map((r) => {
+        const b = r.getBoundingClientRect();
+        return (b.top + (b.height - parseFloat(getComputedStyle(r).paddingBottom)) / 2 - box.top) / scale - CY;
+      }) : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(svg);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [sideBySide, count]);
+
   const scrolly = at !== null;
+  const aligned = !scrolly && rowY !== null;
   const active = scrolly ? Math.round(at) : hl;
   const gap = open ? 92 : 58;
   const plates = [4, 3, 2, 1, 0]; // draw bottom plate first
@@ -89,7 +117,11 @@ export default function Layers({ locale }: { locale: Locale }) {
   /** Vertical offset of plate k, in SVG units. */
   const plateY = (k: number) => scrolly
     ? M_PAD - T[0][1] + k * M_GAP + M_OPEN * clamp01(k - at + 1)
-    : (k - 2) * gap + (hl === k ? -16 : 0);
+    : aligned
+      // Closed, the plates sit closer around the middle one; open, each is level with its row.
+      ? rowY[2] + (rowY[k] - rowY[2]) * (open ? 1 : 0.63) + (hl === k ? -16 : 0)
+      : (k - 2) * gap + (hl === k ? -16 : 0);
+  const glowY = aligned ? CY + rowY[2] : H / 2;
   const glow = (k: number) => scrolly ? clamp01(1 - Math.abs(at - k) * 1.6) : hl === k ? 1 : 0;
   /** Middle of the gap above plate k, when the gap is there. */
   const captionY = (k: number) => M_PAD + (k * M_GAP + M_OPEN + (k - 1) * M_GAP + PLATE_H) / 2;
@@ -105,7 +137,7 @@ export default function Layers({ locale }: { locale: Locale }) {
             <span><i style={{ background: 'rgba(201,171,111,0.45)', border: '1px solid var(--gold)' }} />{c.ui.groupA}</span>
             <span><i style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.45)' }} />{c.ui.groupB}</span>
           </div>
-          <ol className="layer-list">
+          <ol ref={listRef} className="layer-list">
             {layers.items.map((it, k) => (
               <li
                 key={it.n}
@@ -132,8 +164,8 @@ export default function Layers({ locale }: { locale: Locale }) {
                   <linearGradient id="sside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.16" /><stop offset="1" stopColor="#fff" stopOpacity="0.02" /></linearGradient>
                   <linearGradient id="ssideA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c9ab6f" stopOpacity="0.45" /><stop offset="1" stopColor="#c9ab6f" stopOpacity="0.05" /></linearGradient>
                 </defs>
-                <ellipse cx="210" cy={H / 2} rx="210" ry={H * 0.43} fill="url(#sglow)" />
-                {!scrolly && <line x1={CX} y1="20" x2={CX} y2={H - 20} stroke="#c9ab6f" strokeOpacity="0.35" strokeDasharray="2 5" />}
+                <ellipse cx="210" cy={glowY} rx="210" ry={H * 0.43} fill="url(#sglow)" />
+                {!scrolly && <line x1={CX} y1={aligned ? CY + rowY[0] - 90 : 20} x2={CX} y2={aligned ? CY + rowY[4] + 90 : H - 20} stroke="#c9ab6f" strokeOpacity="0.35" strokeDasharray="2 5" />}
                 {plates.map((k) => {
                   const gold = layers.items[k].group === 'tokenization';
                   return (
