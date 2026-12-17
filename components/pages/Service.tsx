@@ -1,4 +1,5 @@
 import { Icon } from '../ui';
+import { ServiceScene } from '../ServiceScene';
 import { Block, CtaBand, FaqList, PageHero, Site, Table, Title, meta, split } from './shared';
 import { t } from '@/lib/content';
 import { byLine, bySlug, catalog, type ServiceKey } from '@/lib/catalog';
@@ -39,7 +40,7 @@ export default function ServicePage({ locale, line, slug }: { locale: Locale; li
         primary={primary}
         secondary={secondary}
         micro={d.cta.micro}
-        art={<div className="svc-emblem" aria-hidden="true"><Icon name={catalog[key].icon} /></div>}
+        art={<ServiceScene name={catalog[key].icon} />}
       />
 
       {/* Who it is for, and the problem it solves */}

@@ -500,6 +500,8 @@ section[id] { scroll-margin-top: var(--header); }
 .page-hero-art { display: flex; justify-content: center; padding-right: 24px; }
 .hero-mark { width: clamp(170px, 17vw, 240px); margin: 0; }
 @media (max-width: 900px) { .page-hero-grid { grid-template-columns: 1fr; } .page-hero-art { display: none; } }
+/* Service scenes stay on phones: smaller, under the heading. */
+@media (max-width: 900px) { .page-hero-art:has(.svc-scene) { display: flex; padding-right: 0; margin-top: -8px; } .page-hero-art .svc-scene { width: min(280px, 72vw); } }
 .crumb { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
 .crumb a { color: var(--gold); text-decoration: none; }
 .crumb a::before { content: '← '; }
@@ -518,9 +520,6 @@ section[id] { scroll-margin-top: var(--header); }
 .svc-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .svc-grid li { display: flex; }
 .svc-card { min-height: 0; }
-.svc-emblem { display: grid; place-items: center; width: 200px; aspect-ratio: 1; border-radius: 32px; border: 1px solid rgba(201, 171, 111, 0.35);
-  background: radial-gradient(circle at 30% 25%, rgba(201, 171, 111, 0.18), rgba(255, 255, 255, 0.01) 70%); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
-.svc-emblem svg { width: 84px; height: 84px; }
 
 .chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.4; }
@@ -590,3 +589,41 @@ section[id] { scroll-margin-top: var(--header); }
 .form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .form-msg { flex: 1 1 240px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .form-msg.ok { color: var(--gold-hi); }
+
+/* Service hero scenes (lib/scenes.ts): isometric line art with slow motion. */
+.svc-scene { width: clamp(300px, 32vw, 460px); aspect-ratio: 1; }
+.svc-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.svc-scene svg * { transform-box: fill-box; }
+.sc-flow { stroke-dasharray: 5 13; animation: sc-flow 1.6s linear infinite; }
+@keyframes sc-flow { to { stroke-dashoffset: -36; } }
+.sc-march { animation: sc-march 6s linear infinite; }
+@keyframes sc-march { to { stroke-dashoffset: -64; } }
+.sc-led { animation: sc-led 2.4s ease-in-out infinite; }
+@keyframes sc-led { 50% { opacity: 0.25; } }
+.sc-d1 { animation-delay: 0.8s; }
+.sc-d2 { animation-delay: 1.6s; }
+.sc-pulse { transform-origin: center; animation: sc-pulse 3.2s ease-out infinite; }
+@keyframes sc-pulse { from { transform: scale(0.55); opacity: 0.9; } to { transform: scale(1.25); opacity: 0; } }
+.sc-trace { stroke-dasharray: 120; animation: sc-trace 2.8s ease-in-out infinite; }
+@keyframes sc-trace { from { stroke-dashoffset: 120; } 60% { stroke-dashoffset: 0; } to { stroke-dashoffset: -120; } }
+.sc-bob { animation: sc-bob 3.6s ease-in-out infinite; }
+@keyframes sc-bob { 50% { transform: translateY(-6px); } }
+.sc-drift { animation: sc-drift 4s ease-in-out infinite; }
+.sc-drift.sc-d1 { animation-delay: 0.5s; }
+.sc-drift.sc-d2 { animation-delay: 1s; }
+@keyframes sc-drift { 50% { transform: translateY(-8px); } }
+.sc-settle { animation: sc-settle 4s ease-in-out infinite; }
+@keyframes sc-settle { 50% { transform: translateY(5px); } }
+.sc-ghost { animation: sc-ghost 3.6s ease-in-out infinite; }
+@keyframes sc-ghost { 50% { opacity: 0.35; } }
+.svc-scene svg .sc-tilt { transform-box: view-box; animation: sc-tilt 5s ease-in-out infinite; }
+@keyframes sc-tilt { 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+.sc-drop { animation: sc-drop 3.6s ease-in infinite; }
+.sc-drop.sc-d1 { animation-delay: 1.2s; }
+.sc-drop.sc-d2 { animation-delay: 2.4s; }
+@keyframes sc-drop { from { transform: translateY(-26px); opacity: 0; } 30% { transform: translateY(0); opacity: 1; } to { opacity: 1; } }
+.sc-pass { animation: sc-pass 6s ease-in-out infinite; }
+@keyframes sc-pass { from { transform: translate(0, 0); } 85%, to { transform: translate(118px, 68px); } }
+@media (prefers-reduced-motion: reduce) {
+  .svc-scene svg * { animation: none !important; }
+}
