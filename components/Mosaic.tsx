@@ -121,7 +121,7 @@ export default function Mosaic({ locale }: { locale: Locale }) {
                 ))}
               </svg>
               {mosaic.wallets.map((w, i) => (
-                <span key={w.label} className="wallet" style={{ left: i ? '80%' : '20%', top: '18%' }}>
+                <span key={w.label} className={`wallet w${i}`}>
                   <span className="wallet-ring"><span className={`avatar a${i ? 2 : 0}`}>{w.initials}</span></span>
                   <span className="wallet-label">{w.label}</span>
                 </span>
@@ -144,13 +144,14 @@ export default function Mosaic({ locale }: { locale: Locale }) {
               <div key={i} className={`caption${step === i ? ' on' : ''}`} aria-hidden={step !== i}>
                 <p className="tag">0{i + 1} · {mosaic.steps[i].name}</p>
                 <p className="caption-txt">{c.replace('{example}', example.long)}</p>
+                {/* Narrow screens: the compact step selector drops this line, so the caption carries it. */}
+                <p className="caption-we"><b>{mosaic.weDo}</b> {mosaic.steps[i].we}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
 
-      <div className="wrap">
+        {/* Below the stage on wide screens; on narrow ones, a selector above it (globals.css, Mosaic chapter). */}
         <div className="steps" role="group" aria-label={c.ui.stepsLabel} style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
           {mosaic.steps.map((s, i) => (
             <button
@@ -163,6 +164,7 @@ export default function Mosaic({ locale }: { locale: Locale }) {
               <span className="step-bar"><span /></span>
               <span className="step-txt">
                 <span className="step-n">0{i + 1}</span>
+                <span className="step-name">{s.name}</span>
                 <span className="step-body">
                   <span className="step-t">{s.text}</span>
                   <span className="step-we"><b>{mosaic.weDo}</b> {s.we}</span>

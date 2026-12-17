@@ -455,7 +455,7 @@ export function mountStage(canvas: HTMLCanvasElement, opts: StageOptions = {}): 
       box({ mat: 5, pos: [g[0], 0.32 * s, g[2]], rot: [0, -0.18, 0], half: [0.25 * s, 0.32 * s, 0.25 * s], rad: 0.05, col: GRAPH, edgeAmt: 1, seed: i + 1 });
     }
     // the coin travels from Ana's wallet to Ben's
-    var a = unprojectZ(0.2, 0.17), b = unprojectZ(0.8, 0.17);
+    var a = unprojectZ(walletAt[0][0], walletAt[0][1]), b = unprojectZ(walletAt[1][0], walletAt[1][1]);
     var cyc = reduced ? 0.5 : ((t * 0.29) % 1);
     var u = ease(Math.min(1, Math.max(0, (cyc - 0.08) / 0.8)));
     var p = [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + Math.sin(u * Math.PI) * 0.32, 0];
@@ -463,12 +463,25 @@ export function mountStage(canvas: HTMLCanvasElement, opts: StageOptions = {}): 
     if (vis > 0.01) coin({ pos: p, rot: [0, t * 5.5, 0], scale: 0.36 * vis, col: GOLD, cell: [example, 0] });
   }
 
+  // Ana's and Ben's wallet rings are HTML over the canvas (Mosaic.tsx), placed by CSS that differs
+  // on narrow screens; the coin flies between them, as fractions of the canvas, starting just
+  // below each ring's centre (0.018 of the height, as tuned for the wide layout).
+  var walletAt = [[0.2, 0.17], [0.8, 0.17]];
+  function findWallets(r) {
+    var rings = canvas.parentElement ? canvas.parentElement.querySelectorAll('.wallet-ring') : [];
+    if (rings.length < 2 || !r.width || !r.height) return;
+    for (var i = 0; i < 2; i++) {
+      var b = rings[i].getBoundingClientRect();
+      walletAt[i] = [(b.left + b.width / 2 - r.left) / r.width, (b.top + b.height / 2 - r.top) / r.height + 0.018];
+    }
+  }
+
   // ---------- frame ----------
   function resize() {
     var r = canvas.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var cw = Math.max(1, Math.round(r.width * dpr)), ch = Math.max(1, Math.round(r.height * dpr));
-    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; findWallets(r); }
     W = cw; H = ch;
   }
 
