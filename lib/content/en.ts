@@ -87,17 +87,17 @@ export const en = {
     worksFor: 'Works for',
     weDo: 'We do:',
     steps: [
-      { name: 'The asset', text: 'One asset, inside a legal vehicle.', we: 'Feasibility, the vehicle and the regulatory route.' },
-      { name: 'The units', text: 'Divided into units. Each one a token with a holder.', we: 'Token design, investor onboarding and the register.' },
-      { name: 'The network', text: 'On a network of nodes that someone runs every day.', we: 'Nodes, validators, custody and 24x7 operations.' },
+      { name: 'Asset', text: 'One asset, inside a legal vehicle.', we: 'Feasibility, the vehicle and the regulatory route.' },
+      { name: 'Units', text: 'Divided into units. Each one a token with a holder.', we: 'Token design, investor onboarding and the register.' },
+      { name: 'Network', text: 'On a network of nodes that someone runs every day.', we: 'Nodes, validators, custody and 24x7 operations.' },
     ],
     // The 3D stage draws these four, in this order (lib/stage-engine.ts).
     // `share` + `short` reads "1 token = 1 equal share of the building".
     examples: [
       { label: 'Real estate', long: 'a building', short: 'building' },
-      { label: 'A company', long: 'a company', short: 'company' },
-      { label: 'A fund', long: 'a fund', short: 'fund' },
-      { label: 'A loan', long: 'a loan', short: 'loan' },
+      { label: 'Company', long: 'a company', short: 'company' },
+      { label: 'Fund', long: 'a fund', short: 'fund' },
+      { label: 'Loan', long: 'a loan', short: 'loan' },
     ],
     // Plain-language line under the stage; {example} becomes the chosen example.
     captions: [
@@ -115,7 +115,7 @@ export const en = {
     // Illustrative names and amounts, not real clients.
     holders: [
       { initials: 'AM', name: 'Ana', amount: '120 tokens' },
-      { initials: 'PF', name: 'A pension fund', amount: '300 tokens' },
+      { initials: 'PF', name: 'Pension fund', amount: '300 tokens' },
       { initials: 'BL', name: 'Ben', amount: '40 tokens' },
     ],
     wallets: [
