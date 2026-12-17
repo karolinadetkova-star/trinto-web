@@ -104,7 +104,7 @@ export default function Mosaic({ locale }: { locale: Locale }) {
             <div className={layer(1)} aria-hidden="true">
               <span className="chip strong" style={{ left: '50%', top: '9%' }}>{L.share} {example.short}</span>
               {mosaic.holders.map((h, i) => (
-                <span key={h.name} className="holder" style={{ left: ['16%', '50%', '84%'][i], top: ['82%', '90%', '82%'][i] }}>
+                <span key={h.name} className={`holder h${i}`}>
                   <span className={`avatar a${i}`}>{h.initials}</span>
                   <span className="holder-txt"><b>{h.name}</b><span>{h.amount}</span></span>
                 </span>

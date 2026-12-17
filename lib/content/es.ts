@@ -86,16 +86,16 @@ export const es: Content = {
     worksFor: 'Sirve para',
     weDo: 'Nosotros:',
     steps: [
-      { name: 'El activo', text: 'Un activo, dentro de un vehículo legal.', we: 'Viabilidad, el vehículo y la ruta regulatoria.' },
-      { name: 'Las participaciones', text: 'Dividido en participaciones. Cada una, un token con su titular.', we: 'Diseño del token, alta de inversores y el registro.' },
-      { name: 'La red', text: 'Sobre una red de nodos que alguien opera cada día.', we: 'Nodos, validadores, custodia y operación 24x7.' },
+      { name: 'Activo', text: 'Un activo, dentro de un vehículo legal.', we: 'Viabilidad, el vehículo y la ruta regulatoria.' },
+      { name: 'Participaciones', text: 'Dividido en participaciones. Cada una, un token con su titular.', we: 'Diseño del token, alta de inversores y el registro.' },
+      { name: 'Red', text: 'Sobre una red de nodos que alguien opera cada día.', we: 'Nodos, validadores, custodia y operación 24x7.' },
     ],
     // `share` + `short` reads "1 token = 1 parte igual del edificio".
     examples: [
       { label: 'Inmuebles', long: 'un edificio', short: 'del edificio' },
-      { label: 'Una empresa', long: 'una empresa', short: 'de la empresa' },
-      { label: 'Un fondo', long: 'un fondo', short: 'del fondo' },
-      { label: 'Un préstamo', long: 'un préstamo', short: 'del préstamo' },
+      { label: 'Empresa', long: 'una empresa', short: 'de la empresa' },
+      { label: 'Fondo', long: 'un fondo', short: 'del fondo' },
+      { label: 'Préstamo', long: 'un préstamo', short: 'del préstamo' },
     ],
     captions: [
       'Algo con valor, aquí {example}, se aporta a una sociedad creada solo para tenerlo.',
@@ -111,7 +111,7 @@ export const es: Content = {
     },
     holders: [
       { initials: 'AM', name: 'Ana', amount: '120 tokens' },
-      { initials: 'FP', name: 'Un fondo de pensiones', amount: '300 tokens' },
+      { initials: 'FP', name: 'Fondo de pensiones', amount: '300 tokens' },
       { initials: 'BL', name: 'Ben', amount: '40 tokens' },
     ],
     wallets: [

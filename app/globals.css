@@ -142,6 +142,9 @@ section[id] { scroll-margin-top: var(--header); }
 .chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 .chip.strong { border-color: rgba(201, 171, 111, 0.6); }
 .holder { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(18, 18, 20, 0.92); border: 1px solid rgba(245, 242, 237, 0.14); }
+.holder.h0 { left: 16%; top: 82%; }
+.holder.h1 { left: 50%; top: 90%; }
+.holder.h2 { left: 84%; top: 82%; }
 .holder-txt { display: flex; flex-direction: column; line-height: 1.2; }
 .holder-txt b { font-size: 13px; font-weight: 600; color: var(--fg); }
 .holder-txt span { font-size: 12px; color: var(--muted); }
@@ -181,6 +184,9 @@ section[id] { scroll-margin-top: var(--header); }
   .chip { font-size: 11px; padding: 5px 10px; }
   .holder { padding: 4px 10px 4px 4px; }
   .holder-txt b { font-size: 12px; }
+  /* Three holders do not fit on one line: the pension fund drops below Ana and Ben. */
+  .holder.h0, .holder.h2 { top: 79%; }
+  .holder.h1 { top: 96%; }
   .avatar { width: 24px; height: 24px; font-size: 10px; }
   .wallet-ring { width: 50px; height: 50px; }
   /* Labels beside the rings, against the edges, so the ledger below does not cover them. */
@@ -213,8 +219,11 @@ section[id] { scroll-margin-top: var(--header); }
   .mosaic-grid > .stack { display: contents; }
   .mosaic-grid > .steps { order: 1; margin-top: 8px; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .mosaic-art { order: 2; gap: 20px; }
-  .mosaic-grid .works { order: 3; margin-top: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
-  .step { gap: 12px; padding: 0; }
+  .mosaic-grid .works { order: 3; margin-top: 12px; padding-top: 28px; border-top: 1px solid var(--line); align-items: center; }
+  .mosaic-grid .pills { justify-content: center; gap: 6px; }
+  .mosaic-grid .pill { padding: 0 clamp(8px, 2.5vw, 16px); }
+  .step { gap: 12px; padding: 0; text-align: center; }
+  .step-txt { align-items: center; }
   .step-bar { height: 2px; }
   .step-txt { flex-direction: column; gap: 4px; }
   .step-body { display: none; }
